@@ -26,6 +26,7 @@ import ammaadiTrack from "./song/Ammaadi.mp3";
 const assetUrl = (src) => {
   if (!src) return "";
   if (/^(https?:|data:)/i.test(src)) return src;
+  if (src.startsWith(import.meta.env.BASE_URL)) return src;
   return `${import.meta.env.BASE_URL}${src.replace(/^\/+/, "")}`;
 };
 
